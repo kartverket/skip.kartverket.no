@@ -764,9 +764,11 @@ AuthPolicyStatus defines the observed state of AuthPolicy.
       </tr>
       <tr>
         <td><b>phase</b></td>
-        <td>string</td>
+        <td>enum</td>
         <td>
+          Phase is the observed lifecycle phase of an AuthPolicy.<br/>
           <br/>
+            <i>Enum</i>: Pending, Ready, Failed<br/>
         </td>
         <td>false</td>
       </tr>
