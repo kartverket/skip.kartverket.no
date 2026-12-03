@@ -650,20 +650,28 @@ OAuthCredentials specifies a reference to a kubernetes secret in the same namesp
         <td>true</td>
       </tr>
       <tr>
-        <td><b>clientSecretKey</b></td>
-        <td>string</td>
-        <td>
-          ClientSecretKey specifies the data key to access the client secret.<br/>
-        </td>
-        <td>true</td>
-      </tr>
-      <tr>
         <td><b>secretRef</b></td>
         <td>string</td>
         <td>
           SecretRef specifies the name of the kubernetes secret.<br/>
         </td>
         <td>true</td>
+      </tr>
+      <tr>
+        <td><b>clientSecretKey</b></td>
+        <td>string</td>
+        <td>
+          ClientSecretKey specifies the data key to access the client secret.<br/>Exactly one of ClientSecretKey or PrivateJwkKey must be set.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>privateJwkKey</b></td>
+        <td>string</td>
+        <td>
+          PrivateJwkKey specifies the data key to access the private JSON Web Key (JWK).<br/>Exactly one of ClientSecretKey or PrivateJwkKey must be set.<br/>
+        </td>
+        <td>false</td>
       </tr>
     </tbody>
 </table>
