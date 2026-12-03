@@ -41,7 +41,8 @@ Databaseteamet følger med på alarmer fra databasen din, men det er også ditt 
 2. Installer [ArgoKit-submodulen](https://skip.kartverket.no/docs/applikasjon-utrulling/argokit/installation-guide) i app-repoet ditt
 
 3. Opprette roller i GSM på forhånd.
-   Før du provisjonerer en database, må du selv opprette roller og passord til databasebrukerne dine i Google Secret Manager. Navngi hemmelighetene slik: `pg-role-NAVN`, for eksempel `pg-role-lars`.
+   Før du provisjonerer en database, må du selv opprette roller og passord til databasebrukerne dine i Google Secret Manager. \
+   Navngi hemmelighetene slik: `pg-role-NAVN`, for eksempel `pg-role-lars`.
 
 ```json
 {
@@ -59,7 +60,9 @@ Eksempler på oppsett finnes i ArgoKit-repo:
 - [Avansert](https://github.com/kartverket/argokit/blob/main/v2/examples/dbOnprem-advanced.jsonnet)
 - [Restore](https://github.com/kartverket/argokit/blob/main/v2/examples/dbOnprem-Restore.jsonnet)
 
-I tillegg til jsonnet-fila for selve databasen trenger man også å legge til en [config.json](../03-applikasjon-utrulling/09-argo-cd/07-configuring-apps-repositories-with-configjson.md) på samme sted, f.eks. `./env/atkv3-dev-stateful/config.json`. Denne må minst inneholde
+Kopier eksempelet inn i app repoet ditt i mappen `./env/atkv3-dev-stateful/` om det er dev eller `./env/atkv3-prod-stateful/`om det er prod
+
+ I tillegg til jsonnet-fila for selve databasen trenger man også å legge til en [config.json](../03-applikasjon-utrulling/09-argo-cd/07-configuring-apps-repositories-with-configjson.md) på samme sted, f.eks. `./env/atkv3-dev-stateful/config.json`. Denne må minst inneholde. Endre eksmeplet til dine behov.
 
 ```json
 {
@@ -77,12 +80,12 @@ For databaser som krever stor kapasitet for lesing kan vi tilby ytterligere repl
 
 Vi har innført et system med T-skjortestørrelser. Per nå: `S`, `M`, `L`, `XL`. Førstnevnte er standard og anbefales benyttet frem til noe mer kreves. Denne kan settes som f.eks. `resourceSize: 'S',` i deres jsonnet-fil.
 
-| Størrelse | memory.request | memory.limit | cpu.request |
-|-----------|----------------|--------------|-------------|
-| `S`       | 1Gi            | 2Gi          | 500m        |
-| `M`       | 2Gi            | 4Gi          | 1000m       |
-| `L`       | 8Gi            | 16Gi         | 1500m       |
-| `XL`      | 16Gi           | 32Gi         | 2000m       |
+| Størrelse | memory         | cpu.request |
+|-----------|----------------|-------------|
+| `S`       | 1Gi            | 500m        |
+| `M`       | 2Gi            | 1000m       |
+| `L`       | 8Gi            | 1500m       |
+| `XL`      | 16Gi           | 2000m       |
 
 
 ## Databasen er klar, Hvordan kobler jeg til ?
@@ -137,6 +140,9 @@ Det ligger [dashboard her](https://monitoring.kartverket.cloud/d/cloudnative-pg-
 ### Hvordan er rollene tenkt i løsningen?
 Det benyttes såkalte «managed roles», slik at du deklarativt definerer rollene du ønsker i oppsettet ditt. 
 Det er mulig å opprette roller utenom. Det er noen [gotchas](https://cloudnative-pg.io/documentation/1.20/declarative_role_management/)
+Trenger du flere roller etter basen er opprettet, legg dem til i google secret manager og så i jsonett filen din.
+commit og løsningen hånterer resten
+
 
 ### Kan jeg opprette flere baser i etterkant med f.eks. `CREATE DATABASE`?
 Dette er teknisk mulig, men det er tiltenkt én database per deployment av hensyn til backup, restore og andre komplikasjoner.
@@ -147,6 +153,8 @@ Den vil automatisk få sikkerhetsoppdateringer uten nedetid (tilkoblingene vil b
 Du må selv utføre major-versjonsoppgraderinger ved å spinne opp en ny database med ny versjon og migrere data med en valgfri metode.
 Vi hjelper deg gjerne.
 
+
+
 ### Hvordan gjenoppretter jeg en backup?
 For å gjenopprette data ruller du ut en helt ny database på samme måte som den opprinnelige. Den nye databasen blir bootstrappet fra backupen din.
 Det vil si at det blir en helt ny deployment. Når den er ferdig, kjøres restore fra angitt backup til angitt tidspunkt. 
@@ -156,8 +164,12 @@ Hvis du ikke angir et tidspunkt, gjenopprettes den nyeste tilgjengelige backupen
 Er den opprinnelige databasen helt knust kan du bare fortsette å kjøre workloaden din på restore databasen.
 
 ### Jeg får ikke tak i databasen min lenger, hva gjør jeg nå?
-Sjekk overvåkingen. Det kan skyldes full disk.
+Sjekk overvåkingen. Det kan skyldes full disk. 
 Ta kontakt med [Team Databaseplattform](https://kartverketgroup.slack.com/archives/C02NYBLRFJS).
+
+### Jeg har full disk på databasen
+Øk storage size gi i jsonett filen din og commit.
+
 
 ## Database i public cloud
 
