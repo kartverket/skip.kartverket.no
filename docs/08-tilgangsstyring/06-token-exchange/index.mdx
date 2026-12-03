@@ -1,6 +1,9 @@
-# Token Exchange
+# Token Exchange (Tokendings)
 :::info[Foreløpig kun tilgjengelig i sky]
-Token Exchange er kun tilgjengelig i _atgcp1-prod_ og _atgcp1-dev_. On-prem vil være tilgjengelig soon™️
+Token exchange med Tokendings er kun tilgjengelig i _atgcp1-prod_ og _atgcp1-dev_. On-prem vil være tilgjengelig soon™️
+
+Skal du veksle Entra ID-tokens med on-behalf-of-flyten, som også fungerer on-prem, se
+[Entra ID On-behalf-of (OBO)](../06-entra-id-obo/index.mdx).
 :::
 
 ## Generelt om Token Exchange
@@ -24,5 +27,7 @@ av [applikasjonsplattformen i Nav, Nais](https://nais.io/), og egenutviklede Kar
 tokens i applikasjonen din
 - [Accesserator](../09-accesserator/index.mdx), en Kubernetes-operator og tilhørende Kubernetes-ressurser som tilbyr
 token exchange på en SKIP-vennlig måte
+
+Token exchange gjelder kun innad i samme cluster.
 
 [Les mer om token exchange og hvordan du tar dette i bruk her](./01-kom-i-gang.mdx).

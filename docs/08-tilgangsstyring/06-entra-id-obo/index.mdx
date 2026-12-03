@@ -1,0 +1,45 @@
+# Entra ID On-behalf-of (OBO)
+On-behalf-of-flyten (OBO) lar en applikasjon som har mottatt et Entra ID-token fra en sluttbruker veksle det inn i et
+nytt Entra ID-token for å kalle en underliggende tjeneste på vegne av den samme brukeren. Veksling gjøres med Texas, og
+slik slipper du å videresende sluttbrukers opprinnelige token.
+
+Dersom du skal veksle ID-porten-, Ansattporten- eller Maskinporten-tokens, kan du bruke
+[token exchange med Tokendings](../06-token-exchange/index.mdx) i stedet.
+
+## Nødvendig oppsett
+1. [Spesifiser "texas" som tilgjengelig sidecar-tjeneste](../09-accesserator/index.mdx#-spesifisere-tilgjengelige-sidecar-tjenester-for-din-skiperator-applikasjon)
+for applikasjonen som veksler tokens.
+2. Applikasjonen som veksler tokens må ha en Entra ID-klientregistrering som Texas har tilgang til. Se
+[klientregistrering for Entra ID](../02-klientregistrering/01-entra-id.mdx) og
+[Hente tokens](../07-token-uthenting-og-validering/01-token-uthenting.mdx#entra-id).
+3. Den underliggende tjenesten må ha en Entra ID-klientregistrering som godkjenner applikasjonen som kaller den, ved å
+liste den under `preAuthorizedApplications`. Se [klientregistrering for Entra ID](../02-klientregistrering/01-entra-id.mdx).
+
+## Request
+`user_token` er sluttbrukers Entra ID-token som applikasjonen din har mottatt og validert. `target` er den underliggende
+tjenesten, på formatet `<cluster>:<namespace>:<app>`. Formatet `api://<cluster>.<namespace>.<app>/.default` støttes også.
+
+```json
+POST <TEXAS_URL>/api/v1/token/exchange
+Content-Type: application/json
+
+{
+  "identity_provider": "entra_id",
+  "user_token": "<sluttbruker-token>",
+  "target": "<cluster>:<namespace>:<app>"
+}
+```
+
+## Respons
+Responsen er på `json`-format. Token ligger i `access_token`-feltet.
+```json
+{
+  "access_token": "<access-token>",
+  "expires_in": <antall sekunder (int)>,
+  "token_type": "Bearer"
+}
+```
+
+## Validering
+Den underliggende tjenesten validerer det vekslede tokenet med Texas, på samme måte som andre Entra ID-tokens. Se
+[validering av tokens](../07-token-uthenting-og-validering/02-token-validering.mdx).
