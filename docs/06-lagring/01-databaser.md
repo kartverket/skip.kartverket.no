@@ -77,19 +77,21 @@ For databaser som krever stor kapasitet for lesing kan vi tilby ytterligere repl
 
 Vi har innført et system med T-skjortestørrelser. Per nå: `S`, `M`, `L`, `XL`. Førstnevnte er standard og anbefales benyttet frem til noe mer kreves. Denne kan settes som f.eks. `resourceSize: 'S',` i deres jsonnet-fil.
 
-S: memory.request: 1Gi, memory.limit: 2Gi, cpu.request: 500m.  
-M: memory.request: 2Gi, memory.limit: 4Gi, cpu.request: 1000m.  
-L: memory.request: 8Gi, memory.limit: 16Gi, cpu.request: 1500m.  
-XL: memory.request: 16Gi, memory.limit: 32Gi, cpu.request: 2000m.  
+| Størrelse | memory.request | memory.limit | cpu.request |
+|-----------|----------------|--------------|-------------|
+| `S`       | 1Gi            | 2Gi          | 500m        |
+| `M`       | 2Gi            | 4Gi          | 1000m       |
+| `L`       | 8Gi            | 16Gi         | 1500m       |
+| `XL`      | 16Gi           | 32Gi         | 2000m       |
 
 
 ## Databasen er klar, Hvordan kobler jeg til ?
 
 ### Fra PCen min
-
+:::warning
 Det er påkrevd at tilkoblinger til databasen inneholder følgende to parametere: `sslmode=require` og `sslnegotiation=direct`. 
-
-Her er det viktig å merke seg at sistnevnte er ganske ny og krever oppdaterte biblioteker for å benytte. 
+:::
+Her er det viktig å merke seg at sslnegotionation=direct er relativt ny og krever oppdaterte biblioteker for å benytte. 
 I Java-biblioteker angir man med camelCase: `sslNegotiation=direct` 
 
 Man får en URL for skriv/les og en URL til ren les, f.eks. `DATABASENAVN-write.db-dev.kartverket-intern.cloud` og `DATABASENAVN-read.db-dev.kartverket-intern.cloud`.  
@@ -147,8 +149,11 @@ Vi hjelper deg gjerne.
 
 ### Hvordan gjenoppretter jeg en backup?
 For å gjenopprette data ruller du ut en helt ny database på samme måte som den opprinnelige. Den nye databasen blir bootstrappet fra backupen din.
-Det vil si at det blir en helt ny deployment. Når den er ferdig, kjøres restore fra angitt backup til angitt tidspunkt.
+Det vil si at det blir en helt ny deployment. Når den er ferdig, kjøres restore fra angitt backup til angitt tidspunkt. 
 Hvis du ikke angir et tidspunkt, gjenopprettes den nyeste tilgjengelige backupen. [Her er lenken til restore-eksemplet](https://github.com/kartverket/argokit/blob/main/v2/examples/dbOnprem-Restore.jsonnet).
+
+ Nå kan du dumpe ut hele databasen eller kun de datene du ønsker og importere de i den opprinnelige databasen.
+Er den opprinnelige databasen helt knust kan du bare fortsette å kjøre workloaden din på restore databasen.
 
 ### Jeg får ikke tak i databasen min lenger, hva gjør jeg nå?
 Sjekk overvåkingen. Det kan skyldes full disk.
