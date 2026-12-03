@@ -69,10 +69,14 @@ I tillegg til jsonnet-fila for selve databasen trenger man også å legge til en
 }
 ```
 
-Standardverdier gir alle databaser en replika i tillegg til primær (to databaseinstanser totalt). Dette medfører stor fordel mtp. driftsstabilitet og åpner for lastbalansering. I tillegg blir det automatisk opprettet ukentlige backups og PointInTimeRecovery.  
+Standardverdier gir alle databaser en replika i tillegg til primær (to databaseinstanser totalt).
+Dette medfører stor fordel mtp. driftsstabilitet og åpner for lastbalansering.
+ I tillegg blir det automatisk opprettet ukentlige backups og PointInTimeRecovery.  
 For databaser som krever stor kapasitet for lesing kan vi tilby ytterligere replikaer.
 
+
 Vi har innført et system med T-skjortestørrelser. Per nå: `S`, `M`, `L`, `XL`. Førstnevnte er standard og anbefales benyttet frem til noe mer kreves. Denne kan settes som f.eks. `resourceSize: 'S',` i deres jsonnet-fil.
+
 S: memory.request: 1Gi, memory.limit: 2Gi, cpu.request: 500m.  
 M: memory.request: 2Gi, memory.limit: 4Gi, cpu.request: 1000m.  
 L: memory.request: 8Gi, memory.limit: 16Gi, cpu.request: 1500m.  
@@ -83,7 +87,11 @@ XL: memory.request: 16Gi, memory.limit: 32Gi, cpu.request: 2000m.
 
 ### Fra PCen min
 
-Det er påkrevd at tilkoblinger til databasen inneholder følgende to parametere: `sslmode=require` og `sslnegotiation=direct`. Her er det viktig å merke seg at sistnevnte er ganske ny og krever oppdaterte biblioteker for å benytte. I Java-biblioteker angir man med camelCase: `sslNegotiation=direct`.  
+Det er påkrevd at tilkoblinger til databasen inneholder følgende to parametere: `sslmode=require` og `sslnegotiation=direct`. 
+
+Her er det viktig å merke seg at sistnevnte er ganske ny og krever oppdaterte biblioteker for å benytte. 
+I Java-biblioteker angir man med camelCase: `sslNegotiation=direct` 
+
 Man får en URL for skriv/les og en URL til ren les, f.eks. `DATABASENAVN-write.db-dev.kartverket-intern.cloud` og `DATABASENAVN-read.db-dev.kartverket-intern.cloud`.  
 Eksempel:  `jdbc:postgresql://DATABASENAVN-write.db-dev.kartverket-intern.cloud:5432/DATABASENAVN?user=BRUKERNAVN&password=DITT_SIKRE_PASSORD&sslMode=require&sslNegotiation=direct`
 
