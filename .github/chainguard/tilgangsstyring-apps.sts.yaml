@@ -1,0 +1,8 @@
+# Allows tilgangsstyring-apps to create and update PRs for the CRD reference from its PRs
+
+issuer: https://token.actions.githubusercontent.com
+subject_pattern: "repo:kartverket/tilgangsstyring-apps:pull_request"
+
+permissions:
+  contents: write
+  pull_requests: write
