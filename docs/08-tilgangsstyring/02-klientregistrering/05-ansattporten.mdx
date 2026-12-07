@@ -78,38 +78,14 @@ Etter å ha fullført opprettelsen, vil Digdirator opprette en Kubernetes-hemmel
 hemmeligheter som kan brukes av applikasjoner til tilgangsstyring, som for eksempel `client_id`, `private_key_jwt`,
 diverse URL-er og lignende.
 
+Alle feltene i `AnsattportenClient`, med typer og valideringer, finner du i
+[CRD-referansen](../11-api-docs/04-digdirator-ansattportenclient.mdx).
+
 :::caution
 Ztoperator støtter per nå kun klientregistreringer som identifiserer seg mot Ansattporten med `client_secret_post`.
 Ettersom Digdirator kun oppretter klientregistreringer med `private_key_jwt`, så vil disse ikke fungere med Ztoperator.
 Vi jobber med å få på plass støtte for `private_key_jwt` i Ztoperator.
 :::
-
-### Spesifikasjon
-
-<details>
-    <summary><strong>spec</strong> _(object, required)_ – Spesifikasjon til `AnsattportenClient`</summary>
-
-    <p><strong>secretName</strong> _(string, required)_ – Navnet på den resulterende `Secret`-ressursen som vil bli opprettet.</p>
-
-    <p><strong>frontchannelLogoutURI</strong> _(string, required)_ – URL som Ansattporten omdirigerer til når en utlogging utløses av en annen applikasjon.</p>
-
-    <p><strong>redirectURIs</strong> _([]string, required)_ – Liste over redirect URI-er som skal registreres hos DigDir.</p>
-
-    <p><strong>postLogoutRedirectURIs</strong> _([]string, optional)_ – Liste over gyldige URI-er hvor Ansattporten kan omdirigere etter utlogging.</p>
-
-    <p><strong>accessTokenLifetime</strong> _(integer, optional)_ – Maksimal levetid i sekunder for `access_token` som returneres fra Ansattporten. Min: 1, maks: 3600.</p>
-
-    <p><strong>backchannelLogoutURI</strong> _(string, optional)_ – URL som Ansattporten sender et logout-token til (server-til-server) når brukeren logger ut av en sesjon klienten deltar i. Må være en `https`-URL, og domenet må matche domenet til en av `redirectURIs`.</p>
-
-    <p><strong>clientURI</strong> _(string, optional)_ – URL til klienten brukt av DigDir når en 'tilbake'-knapp vises eller ved feil.</p>
-
-    <p><strong>clientName</strong> _(string, optional)_ – Navnet på klienten registrert hos DigDir. Vises under innlogging for brukerorienterte flyter.</p>
-
-    <p><strong>refreshTokenLifetime</strong> _(integer, optional)_ – Levetid i sekunder for `refresh_token` som returneres fra Ansattporten. Må være større enn `accessTokenLifetime` og mindre enn eller lik `sessionLifetime`. Default: 7200. Min: 1, maks: 28800.</p>
-
-    <p><strong>sessionLifetime</strong> _(integer, optional)_ – Maksimal øktlevetid i sekunder for en innlogget sluttbruker for denne klienten. Min: 3600, maks: 28800.</p>
-
-</details>
 
 ### Eksempel
 
