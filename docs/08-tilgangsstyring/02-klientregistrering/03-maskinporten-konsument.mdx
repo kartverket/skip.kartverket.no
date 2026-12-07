@@ -30,22 +30,8 @@ Etter å ha fullført opprettelsen, vil Digdirator opprette en Kubernetes-hemmel
 hemmeligheter som kan brukes av applikasjoner til tilgangsstyring, som for eksempel `client_id`, `private_key_jwt`,
 diverse URL-er og lignende.
 
-### Spesifikasjon
-
-<details>
-    <summary><strong>spec</strong> _(object, required)_ – Spesifikasjon til `MaskinportenClient`</summary>
-
-    <p><strong>secretName</strong> _(string, required)_ – Navnet på den resulterende `Secret`-ressursen som vil bli opprettet.</p>
-    <p><strong>clientName</strong> _(string, optional)_ – Navnet på klienten registrert hos DigDir. Vises under innlogging for brukerorienterte flyter, og er ellers en lesbar måte å skille mellom klienter i DigDirs selvbetjeningsportal.</p>
-    <p><strong>accessTokenLifetime</strong> _(integer, optional)_ – Maksimal levetid i sekunder for `access_token` utstedt til klienten. Den faktiske levetiden begrenses også av de forespurte scopene. Default: 3600. Min: 1.</p>
-    <details>
-        <summary><strong>scopes</strong> _([]object, optional)_ – Definerer hvilke scopes applikasjonen konsumerer.</summary>
-        <details>
-            <summary><strong>consumes</strong> _([]object, optional)_ – En liste med scopes din klient kan forespørre tilgang til.</summary>
-            <p><strong>name</strong> _(string, required)_ – Scopene som applikasjonen konsumerer for å få tilgang til en ekstern organisasjons API.</p>
-        </details>
-    </details>
-</details>
+Alle feltene i `MaskinportenClient`, med typer og valideringer, finner du i
+[CRD-referansen](../11-api-docs/05-digdirator-maskinportenclient.mdx).
 
 ### Eksempel
 
