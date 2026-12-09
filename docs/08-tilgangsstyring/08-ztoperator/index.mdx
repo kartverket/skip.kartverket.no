@@ -4,11 +4,6 @@ import Column from '@site/src/components/Column';
 
 # Ztoperator
 
-:::danger[Deprecation warnings]
-Ztoperator har aktive deprecation warnings, se [deprecation warnings](#%EF%B8%8F-deprecation-warnings) for mer informasjon.
-- Bruk av wildcards `*` i `paths` vil fjernes til fordel for eksplisitt syntaks med `{*}` og `{**}`
-:::
-
 <Columns>
   <Column className='col--8'>
     Ztoperator er en Kubernetes-operator som lar deg deklarativt definere hvordan tilgang til en applikasjons
@@ -106,18 +101,4 @@ I denne docsen finner du en rekke tutorials på hvordan du tar i bruk Ztoperator
 
 ## ⚠️ Deprecation warnings
 
-### Ny syntaks for wildcards i `paths`
-Støtte for frittstående wildcards `*` i `paths` vil fjernes innen kort tid. Bruk eksplisitt syntaks som enten matcher
-èn `{*}` eller flere `{**}` path-segmenter:
-```
-kind: AuthPolicy
-spec:
-  ignoreAuthRules:
-    - paths:
-        # vilkårlig mange path-segmenter
-        - /{**}
-        # ett vilkårlig path-segment
-        - /{*}
-        # komplett eksempel
-        - /api/{*}/endpoint/{**}
-```
+Ztoperator har ingen deprecation warnings per nå.
