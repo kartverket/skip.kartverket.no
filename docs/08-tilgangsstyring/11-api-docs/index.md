@@ -1,5 +1,5 @@
 ---
-title: CRD-referanse
+title: Kubernetes-ressurser for tilgangsstyring
 ---
 
 export const css = `
@@ -20,9 +20,10 @@ export const Item = ({children}) => <div className="zt-item">{children}</div>;
 
 <style>{css}</style>
 
-# CRD-referanse
+# Kubernetes-ressurser for tilgangsstyring
 
-Her finner du referansen til alle CRD-ene som tilbys på SKIP i forbindelse med tilgangsstyring.
+Her finner du alle Kubernetes-ressursene du kan bruke til tilgangsstyring på SKIP,
+med beskrivelse av alle felter i `spec`.
 De kan plasseres innenfor følgende kategorier:
 
 <div className="zt-group">Beskytte applikasjonen</div>
