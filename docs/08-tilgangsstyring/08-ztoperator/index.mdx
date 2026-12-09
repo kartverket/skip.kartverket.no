@@ -76,28 +76,29 @@ altså mest nyttig i tilfeller der en applikasjon spinnes opp for første gang. 
 valideringen i fremtiden til å verifisere kontinuerlig, også under kjøring, at en pod har
 korreket konfigurasjon i henhold til dens tilhørende `AuthPolicy`-ressurs.
 
-## 🎬 Tutorials
-
-I denne docsen finner du en rekke tutorials på hvordan du tar i bruk Ztoperator for å beskytte en applikasjon på SKIP.
-
-- [Eksempeloppsett av Ztoperator: Microsoft Entra ID](01-kom-i-gang.mdx#--microsoft-entra-id)
-- [Eksempeloppsett av Ztoperator: ID-Porten](01-kom-i-gang.mdx#-id-porten)
-- [Eksempeloppsett av Ztoperator: Ansattporten](01-kom-i-gang.mdx#-ansattporten)
-- [Eksempeloppsett av Ztoperator: Maskinporten](01-kom-i-gang.mdx#-maskinporten)
-
 ## 🛠 Støttede tokenutstedere og identitetstilbydere
 
-| Miljø | Identitetstilbyder | `wellKnownURI` | SKIP DEV | SKIP PROD |
-| --- | --- | --- | --- | --- |
-| `PROD` | Microsoft Entra ID (Kartverket) | [https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration](https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration) | ✅ | ✅ |
-| `TEST` | ID-porten | [https://test.idporten.no/.well-known/openid-configuration](https://test.idporten.no/.well-known/openid-configuration) | ✅ | ❌|
-| `PROD` | ID-porten | [https://idporten.no/.well-known/openid-configuration](https://idporten.no/.well-known/openid-configuration) | ✅ | ✅ |
-| `TEST` | Maskinporten | [https://test.maskinporten.no/.well-known/oauth-authorization-server](https://test.maskinporten.no/.well-known/oauth-authorization-server) | ✅ | ❌|
-| `PROD` | Maskinporten | [https://maskinporten.no/.well-known/oauth-authorization-server](https://maskinporten.no/.well-known/oauth-authorization-server) | ✅ | ✅ |
-| `TEST` | Ansattporten | [https://test.ansattporten.no/.well-known/openid-configuration](https://test.ansattporten.no/.well-known/openid-configuration) | ✅ | ❌|
-| `PROD` | Ansattporten | [https://ansattporten.no/.well-known/openid-configuration](https://ansattporten.no/.well-known/openid-configuration) | ✅ | ✅ |
-| `TEST` | Databricks | [https://2004011444667850.0.gcp.databricks.com/oidc/.well-known/openid-configuration](https://2004011444667850.0.gcp.databricks.com/oidc/.well-known/openid-configuration) | ✅ | ❌ |
-| `PROD` | Databricks | [https://3359340685875444.4.gcp.databricks.com/oidc/.well-known/openid-configuration](https://3359340685875444.4.gcp.databricks.com/oidc/.well-known/openid-configuration) | ❌ | ✅|
+### I Kartverkets prod-cluster (atgcp1-prod / atkv3-prod)
+
+| Identitetstilbyder | `wellKnownURI` |
+| --- | --- |
+| Microsoft Entra ID (Kartverket) | [https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration](https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration) |
+| ID-porten | [https://idporten.no/.well-known/openid-configuration](https://idporten.no/.well-known/openid-configuration) |
+| Maskinporten | [https://maskinporten.no/.well-known/oauth-authorization-server](https://maskinporten.no/.well-known/oauth-authorization-server) |
+| Ansattporten | [https://ansattporten.no/.well-known/openid-configuration](https://ansattporten.no/.well-known/openid-configuration) |
+| Databricks | [https://3359340685875444.4.gcp.databricks.com/oidc/.well-known/openid-configuration](https://3359340685875444.4.gcp.databricks.com/oidc/.well-known/openid-configuration) |
+
+### I Kartverkets dev-cluster (atgcp1-dev / atkv3-dev)
+
+I dev brukes testmiljøene til ID-porten, Maskinporten, Ansattporten og Databricks.
+
+| Identitetstilbyder | `wellKnownURI` |
+| --- | --- |
+| Microsoft Entra ID (Kartverket) | [https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration](https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration) |
+| ID-porten (test) | [https://test.idporten.no/.well-known/openid-configuration](https://test.idporten.no/.well-known/openid-configuration) |
+| Maskinporten (test) | [https://test.maskinporten.no/.well-known/oauth-authorization-server](https://test.maskinporten.no/.well-known/oauth-authorization-server) |
+| Ansattporten (test) | [https://test.ansattporten.no/.well-known/openid-configuration](https://test.ansattporten.no/.well-known/openid-configuration) |
+| Databricks (test) | [https://2004011444667850.0.gcp.databricks.com/oidc/.well-known/openid-configuration](https://2004011444667850.0.gcp.databricks.com/oidc/.well-known/openid-configuration) |
 
 ## ⚠️ Deprecation warnings
 
