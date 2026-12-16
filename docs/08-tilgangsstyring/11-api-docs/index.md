@@ -90,4 +90,12 @@ Applikasjon i Entra ID for innlogging av ansatte og kommunikasjon mellom tjenest
 
 </Item>
 
+<Item>
+
+[MaskinportenSchemaResource](./07-altinnator-maskinportenschemaresource.mdx)
+
+Opprettelse og vedlikehold av MaskinportenSchema-ressurser i Altinn, som muliggjør delegering av delegerbare Maskinporten-scopes via Altinn.
+
+</Item>
+
 </div>
