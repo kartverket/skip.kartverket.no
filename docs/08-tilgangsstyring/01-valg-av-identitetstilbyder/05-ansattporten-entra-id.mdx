@@ -32,12 +32,6 @@ spec:
 // diff-add-end
 ```
 
-:::caution
-Ztoperator støtter per nå kun `client_secret_post`. Klienter opprettet med Digdirator (`AnsattportenClient`) bruker
-`private_key_jwt` og vil derfor ikke fungere med Ztoperator. Bruk Digdir sin selvbetjeningsløsning dersom du skal bruke
-Ztoperator for innlogging.
-:::
-
 Valider alltid at `acr` faktisk er `entraid`, enten med `baselineAuth` i Ztoperator eller i applikasjonskoden. Ønsker du
 å tilby både Entra ID og vanlig eID, se [Kombinere innloggingsmetoder](./index.mdx#kombinere-innloggingsmetoder).
 {/* TODO: verifiser at acr er med i access token (det er access token Ztoperator validerer og videresender) */}
