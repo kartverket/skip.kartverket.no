@@ -2,104 +2,62 @@ import Admonition from '@theme/Admonition';
 
 # Test din Ztoperator-`AuthPolicy`
 
-Ztoperator følger en deklarativ tilnærming, der tilgangsstyringen flyttes ut av applikasjonskoden og inn i teamets infrastrukturkode (IaC) – typisk i et [apps-repo](/docs/03-applikasjon-utrulling/09-argo-cd/02-hva-er-et-apps-repo.md).
-Denne tilnærmingen gir mange fordeler, men kan gjøre det mer utfordrende å teste tilgangsstyringen i integrasjonstester.
-For å håndtere dette kan du bruke GitHub Actionen [`test-authpolicy-action`](https://github.com/kartverket/test-authpolicy-action),
-som lar deg verifisere at en `AuthPolicy` du har definert for å styre tilgangen til applikasjonen faktisk fungerer som forventet.
+<Admonition type="warning" title="Ny versjon av test-authpolicy-action">
+    `test-authpolicy-action` trenger ikke lenger [`setup-skip-action`](https://github.com/kartverket/setup-skip-action), så steget kan fjernes fra workflowen.
+    Sjekk ut repoet med `actions/checkout` før actionen, med `submodules: true` hvis `AuthPolicy`-en importerer Jsonnet-biblioteker fra submoduler, som [argokit](https://github.com/kartverket/argokit).
+    Testfilene og input-ene fungerer som før.
+</Admonition>
 
-## 📖 Eksempel
+Med GitHub Actionen [`test-authpolicy-action`](https://github.com/kartverket/test-authpolicy-action) kan du verifisere at en `AuthPolicy` fungerer som forventet,
+direkte i repoet der den er definert (typisk et [apps-repo](/docs/03-applikasjon-utrulling/09-argo-cd/02-hva-er-et-apps-repo.md)).
+Resultatet vises i jobboppsummeringen og som en kommentar på pull requesten.
 
-For å illustrere hvordan `test-authpolicy-action` fungerer, ser vi på et konkret eksempel.
-
-### 🔐 `AuthPolicy`
-
-Følgende `AuthPolicy` tillater uautentiserte forespørsler til URL-stien `/public` og alle under-stier.
-Samtidig sikrer den at kun autentiserte forespørsler med claimet `role: admin` får tilgang til `/admin` og alle under-stier.
-Alle andre forespørsler som ikke omfattes av `ignoreAuthRules` eller `authRules` må være autentisert.
-
-```yaml
-apiVersion: ztoperator.kartverket.no/v1alpha1
-kind: AuthPolicy
-metadata:
-  name: auth-policy
-spec:
-  enabled: true
-  ignoreAuthRules:
-    - paths:
-        - /public{**}
-  authRules:
-    - paths:
-        - /admin{**}
-      when:
-        - claim: role
-          values:
-            - admin
-      denyRedirect: true
-  allowedAudiences:
-    - value: some-audience
-  oAuthCredentials:
-    secretRef: oauth-secret
-    clientIDKey: CLIENT_ID_KEY
-    clientSecretKey: CLIENT_SECRET_SECRET
-  autoLogin:
-    enabled: true
-    loginPath: /login
-    logoutPath: /logout
-    redirectPath: /oauth2/callback
-    scopes:
-      - offline_access
-      - openid
-  wellKnownURI: https://login.microsoftonline.com/7f74c8a2-43ce-46b2-b0e8-b6306cba73a3/v2.0/.well-known/openid-configuration
-  selector:
-    matchLabels:
-      app: application
-```
-
-### 🚀 `test-authpolicy-action`
-
-Du kan teste nevnte `AuthPolicy` direkte i repoet der den er definert (typisk et [apps-repo](/docs/03-applikasjon-utrulling/09-argo-cd/02-hva-er-et-apps-repo.md)) ved å inkludere den i en GitHub Workflow-jobb.
-Før `test-authpolicy-action` kjøres, **må** [`setup-skip-action`](https://github.com/kartverket/setup-skip-action) være kjørt for å sette opp det nødvendige miljøet som kreves for å gjennomføre testene.
+## 🚀 Workflow
 
 ```yaml
 name: Test AuthPolicy
 runs-on: ubuntu-latest
+permissions:
+  contents: read
+  pull-requests: write
 steps:
   - name: Checkout repo
-    uses: actions/checkout@v3
-# diff-add-start
-
-  # 🚨 Må kjøres først 🚨
-  - name: Setup SKIP
-    uses: kartverket/setup-skip-action@latest
+    uses: actions/checkout@v7
+    with:
+      submodules: true
 
   - name: Test AuthPolicy
     uses: kartverket/test-authpolicy-action@latest
     with:
-      test: test.yaml
       authpolicy: authpolicy.yaml
-# diff-add-end
+      test: test.yaml
 ```
 
-### 🧪 Test-fil
+Actionen trenger en Linux-runner med Docker, som `ubuntu-latest`, og fungerer ikke i jobber som kjører i en container (`container:`).
 
-`test-authpolicy-action` har to input: filstien til `AuthPolicy`-ressursen som skal testes, og filstien til en _testfil_ som beskriver selve testene.
-Testfilen må følge JSON-skjemaet definert [her](https://kartverket.github.io/test-authpolicy-action/latest/schema.json).
+| Input                  | Beskrivelse                                                                                                 |
+|------------------------|-------------------------------------------------------------------------------------------------------------|
+| `authpolicy`           | Påkrevd. Sti til en fil (YAML, JSON eller Jsonnet) eller en mappe (også med kustomize) med `AuthPolicy`-en. |
+| `authpolicy-name`      | Navnet på `AuthPolicy`-en som skal testes, hvis stien inneholder flere.                                     |
+| `authpolicy-namespace` | Namespacet til `AuthPolicy`-en som skal testes, hvis stien inneholder flere.                                |
+| `test`                 | Sti til én testfil.                                                                                         |
+| `test_dir`             | Mappe der alle `*.authpolicy_test.yaml`- og `*.authpolicy_test.json`-filer på øverste nivå testes.         |
+| `comment-on-pr`        | Om resultatet skal kommenteres på pull requesten. Standard er `true`.                                       |
 
-Testfilen består av et navn (`name`) og en samling forespørsler (`requests`). Hver forespørsel definerer:
-- Én eller flere URL-stier.
-- Én eller flere HTTP-metoder.
-- En forventet respons (`expected_response`).
+Nøyaktig én av `test` og `test_dir` må være satt. Se [README-en](https://github.com/kartverket/test-authpolicy-action#readme) for alle detaljer.
 
-I tillegg kan du angi det boolske feltet `auth` for at forespørselen skal autentiseres, dvs. at en gyldig JWT legges ved i headeren `Authorization: Bearer <JWT>`.
-Du kan også oppgi en liste med `claims` som skal inkluderes i JWT-en.
+## 🧪 Testfil
 
-Følgende er et eksempel på en test-fil som kan brukes til å teste `AuthPolicy`-ressursen ovenfor. Test-filen vil oversettes til HTTP-forespørsler i en [hurl-fil](https://hurl.dev/),
-og en [hurl-test](https://hurl.dev/docs/running-tests.html) blir kjørt og evaluerer forespørslene.
+Testfilen følger [JSON-skjemaet](https://kartverket.github.io/test-authpolicy-action/latest/schema.json) og består av et navn (`name`) og en liste med forespørsler (`requests`).
+Hver forespørsel sendes til alle stiene i `paths` med alle metodene i `methods` (som standard `GET`, `POST`, `PUT`, `PATCH` og `DELETE`).
+Med `auth: true` får forespørselen en gyldig JWT med audiencene fra `AuthPolicy`-en og claimene i `claims`.
 
-<Admonition type="tip" title="Visste du at...">
-    Hvis `test-authpolicy-action` kjøres i en pull request så vil den legge ved resultatet av hurl-testen som en kommentar. Den vil der vise hurl-testen som ble opprettet på
-    bakgrunn av test-filen. Hvis testen feiler vil den i tillegg vise hvilken HTTP-forespørsel i hurl-filen som feilet, og peke på hvilken forespørsel i testen denne stammer fra.
-</Admonition>
+| `expected_response` | Forventet respons                                         |
+|---------------------|-----------------------------------------------------------|
+| `allowed`           | Forespørselen når applikasjonen.                          |
+| `denied`            | `401` eller `403`.                                        |
+| `login_redirect`    | `302` til identitetstilbyderens autorisasjonsendepunkt.   |
+| `logout_redirect`   | `302` til identitetstilbyderens endepunkt for utlogging.  |
 
 ```yaml
 name: Test AuthPolicy
