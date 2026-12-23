@@ -116,34 +116,38 @@ skal brukes når requesten enten skal avvises eller sendes videre til applikasjo
 ### Eksempel
 
 Under følger et eksempel på en regel som krever rollen `admin` i Bearer-tokenet på alle kall mot `/api/admin`, og slipper
-gjennom alle andre kall. Headeren `x-subject` blir også populert med `sub`-claimet fra Bearer-tokenet.
+gjennom alle andre kall med gyldig Bearer-token. Kall uten token avvises. Headeren `x-subject` blir også populert med `sub`-claimet fra Bearer-tokenet.
 
-```rego"
+```rego
 # METADATA
 # entrypoint: true
 package request
 
 import rego.v1
 
-default permit := true
+# Avviser alt som ikke eksplisitt tillates, inkludert requests uten gyldig token.
+default allow := {"allowed": false, "http_status": 401}
 
-permit := false if {
+allow := {"allowed": true, "headers": {"x-subject": claims.sub}} if {
+	claims
+	not forbidden
+}
+
+forbidden if {
 	input.parsed_path[0] == "api"
 	input.parsed_path[1] == "admin"
-	token.payload.role != "admin"
+	not claims.role == "admin"
 }
 
-allow := {
-	"allowed": permit,
-	"headers": {"x-subject": token.payload.sub},
-}
+# Udefinert hvis tokenet mangler, ikke er et Bearer-token eller ikke kan dekodes.
+claims := payload if {
+	[scheme, encoded] := split(input.attributes.request.http.headers.authorization, " ")
+	scheme == "Bearer"
 
-token := {"payload": payload} if {
-	[_, encoded] := split(input.attributes.request.http.headers.authorization, " ")
-
-    # NB: io.jwt.decode validerer IKKE tokenet, men kun dekoder det.
-    # Ønsker du å validere tokenet kan du bruke io.jwt.decode_verify.
+	# NB: io.jwt.decode validerer IKKE tokenet, men kun dekoder det.
+	# Ønsker du å validere tokenet kan du bruke io.jwt.decode_verify.
 	[_, payload, _] := io.jwt.decode(encoded)
+	payload.sub
 }
 ```
 
