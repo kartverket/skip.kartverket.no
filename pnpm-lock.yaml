@@ -133,8 +133,8 @@ importers:
         specifier: 3.10.2
         version: 3.10.2(@docusaurus/plugin-content-docs@3.10.2(@mdx-js/react@3.1.1(@types/react@19.2.18)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1))(@mdx-js/react@3.1.1(@types/react@19.2.18)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@grafana/faro-react':
-        specifier: ^2.16.0
-        version: 2.16.0(react-dom@19.3.1(react@19.3.1))(react-router-dom@5.3.4(react@19.3.1))(react-router@5.3.4(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+        specifier: ^2.18.0
+        version: 2.18.0(react-dom@19.3.1(react@19.3.1))(react-router-dom@5.3.4(react@19.3.1))(react-router@5.3.4(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       '@mdx-js/react':
         specifier: ^3.1.1
         version: 3.1.1(@types/react@19.2.18)(react@19.3.1)
@@ -179,8 +179,8 @@ importers:
         version: 4.1.1(file-loader@6.2.0(webpack@5.110.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.26)))(webpack@5.110.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.26))
     devDependencies:
       prettier:
-        specifier: ^3.10.2
-        version: 3.10.2
+        specifier: ^3.10.3
+        version: 3.10.3
 
 packages:
 
@@ -1404,11 +1404,11 @@ packages:
     resolution: {integrity: sha512-xx0W3eav2uW1NRIpuHJWNwLTC15xPNjU4Uxi9NSnd3swYC96BE3vFiT93SD8s24kmAAWNwgZwfZ2fghGZ01Lcw==}
     engines: {node: '>=20.0'}
 
-  '@grafana/faro-core@2.16.0':
-    resolution: {integrity: sha512-uXYi+R3sgO1pwy738Pi7rLBs8cDUw9NNvUKd5vF5E5KpqcBe3gXxdacbElYD7un6ufOJx8wE0Dn9pRC9Byp66g==}
+  '@grafana/faro-core@2.18.0':
+    resolution: {integrity: sha512-SKoAS+CknZ7fdRLjtG+VMoa9IBZt0cLKNgwvaoIZGoRhCfnmgD4GoQWY0miAmz4GmFUoqOEXL6q8ozA24axuuw==}
 
-  '@grafana/faro-react@2.16.0':
-    resolution: {integrity: sha512-55T1C1GUdig+hquwAtwu/c/OC66bThq/JvjvUU6koeHqqD5jByKRQZy4am+eOp6CysLJ1FnCRVGH6UtDXrRv2Q==}
+  '@grafana/faro-react@2.18.0':
+    resolution: {integrity: sha512-FcNAnoI4mQNU/9+hk5Vbrhl5ufQQ3gW4OpOZ/6lqdpNCPNW6+szI1r6fYXoYCyYWKrTA7o1oNpeJBlyWnGn8/w==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -1422,11 +1422,11 @@ packages:
       react-router-dom:
         optional: true
 
-  '@grafana/faro-web-sdk@2.16.0':
-    resolution: {integrity: sha512-j97AqmFqDIcs8su4Jxuh/+TfJ2/HNRw9YDxAGUzHbapcjPSwpfwCUW28oagdOtu5gJxpAMv6MKiWhKYFvSQDkw==}
+  '@grafana/faro-web-sdk@2.18.0':
+    resolution: {integrity: sha512-2quGlviGiq+rdzjqQpkNpVDV0YGj+ghXyNUPfkOHRQri6CAGIhPs/KAVrK1XFuEH9dddze0IDGQOpqtm7JVaEA==}
 
-  '@grafana/faro-web-tracing@2.16.0':
-    resolution: {integrity: sha512-9CVuyzc049Q9YA9uQ3m32JJc7QK7eYOgX8cP7wcAjpaUHkhS5u5WFrftV8ESSjEzXNzU7Q1D0L/pQbxhqrTanA==}
+  '@grafana/faro-web-tracing@2.18.0':
+    resolution: {integrity: sha512-axtFVeGtiDVD2GScVu3zxh/DcUEgdY6R/QRmtauIzhz9bxd7Fqzs+V3t/SzbUfBFSiuJ7Q/VJVuCdKqiwQvx9w==}
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -5126,8 +5126,8 @@ packages:
     resolution: {integrity: sha512-g4ZBWOAl+8HB+9lMB23CKdgkt+3cn2wLCDBhvGCHDuu5X6xBJdcuLDmj2wbPrUktdwKKwu+cRr+9vhMPBLb2XA==}
     engines: {node: '>=22.22.0'}
 
-  prettier@3.10.2:
-    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -5855,8 +5855,8 @@ packages:
   typedarray-to-buffer@3.1.5:
     resolution: {integrity: sha512-zdu8XMNEDepKKR+XYOXAVPtWui0ly0NtohUscw+UmaHiAWT8hrV1rr//H6V+0DvJ3OQ19S979M0laLfX8rm82Q==}
 
-  ua-parser-js@1.0.41:
-    resolution: {integrity: sha512-LbBDqdIC5s8iROCUjMbW1f5dJQTEFB1+KO9ogbvlb3nm9n4YHa5p4KTvFPWvh2Hs8gZMBuiB1/8+pdfe/tDPug==}
+  ua-parser-js@1.0.42:
+    resolution: {integrity: sha512-aJEnHmvqbgJ9BB5LNNApWxdALWqKVLqCJI5hYeDTO63gGhcHbS9dPcn77WoaFE6vkXTX/5P21yuM/G39p3r4Pg==}
     hasBin: true
 
   undici-types@8.3.0:
@@ -8426,15 +8426,15 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@grafana/faro-core@2.16.0':
+  '@grafana/faro-core@2.18.0':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/otlp-transformer': 0.223.2(@opentelemetry/api@1.9.1)
 
-  '@grafana/faro-react@2.16.0(react-dom@19.3.1(react@19.3.1))(react-router-dom@5.3.4(react@19.3.1))(react-router@5.3.4(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
+  '@grafana/faro-react@2.18.0(react-dom@19.3.1(react@19.3.1))(react-router-dom@5.3.4(react@19.3.1))(react-router@5.3.4(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
-      '@grafana/faro-web-sdk': 2.16.0
-      '@grafana/faro-web-tracing': 2.16.0(supports-color@8.1.1)
+      '@grafana/faro-web-sdk': 2.18.0
+      '@grafana/faro-web-tracing': 2.18.0(supports-color@8.1.1)
       hoist-non-react-statics: 3.3.2
       react: 19.3.1
     optionalDependencies:
@@ -8444,15 +8444,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@grafana/faro-web-sdk@2.16.0':
+  '@grafana/faro-web-sdk@2.18.0':
     dependencies:
-      '@grafana/faro-core': 2.16.0
-      ua-parser-js: 1.0.41
+      '@grafana/faro-core': 2.18.0
+      ua-parser-js: 1.0.42
       web-vitals: 6.2.1
 
-  '@grafana/faro-web-tracing@2.16.0(supports-color@8.1.1)':
+  '@grafana/faro-web-tracing@2.18.0(supports-color@8.1.1)':
     dependencies:
-      '@grafana/faro-web-sdk': 2.16.0
+      '@grafana/faro-core': 2.18.0
+      '@grafana/faro-web-sdk': 2.18.0
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/core': 2.12.1(@opentelemetry/api@1.9.1)
       '@opentelemetry/exporter-trace-otlp-http': 0.223.2(@opentelemetry/api@1.9.1)
@@ -12849,7 +12850,7 @@ snapshots:
 
   posthog-docusaurus@2.1.0: {}
 
-  prettier@3.10.2: {}
+  prettier@3.10.3: {}
 
   pretty-error@4.0.0:
     dependencies:
@@ -13654,7 +13655,7 @@ snapshots:
     dependencies:
       is-typedarray: 1.0.0
 
-  ua-parser-js@1.0.41: {}
+  ua-parser-js@1.0.42: {}
 
   undici-types@8.3.0: {}
 
